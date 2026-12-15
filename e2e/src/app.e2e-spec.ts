@@ -1,23 +1,13 @@
-import { AppPage } from './app.po';
-import { browser, logging } from 'protractor';
+import { test, expect } from '@playwright/test';
 
-describe('workspace-project App', () => {
-  let page: AppPage;
-
-  beforeEach(() => {
-    page = new AppPage();
+test('the application renders without browser errors', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', message => {
+    if (message.type() === 'error') errors.push(message.text());
   });
-
-  it('should display welcome message', () => {
-    page.navigateTo();
-    expect(page.getTitleText()).toEqual('collectPriceUI app is running!');
-  });
-
-  afterEach(async () => {
-    // Assert that there are no errors emitted from the browser
-    const logs = await browser.manage().logs().get(logging.Type.BROWSER);
-    expect(logs).not.toContain(jasmine.objectContaining({
-      level: logging.Level.SEVERE,
-    } as logging.Entry));
-  });
+  await page.goto('/');
+  await expect(page.locator('app-root')).toBeVisible();
+  await expect(page.locator('app-root')).not.toBeEmpty();
+  expect(errors).toEqual([]);
 });

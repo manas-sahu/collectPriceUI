@@ -1,3 +1,10 @@
+## Price data
+
+Run `npm run build`, `npm start` or `npm test` to prepare the local catalog.
+The scripts read `../collectPrices/data.json` when present. A standalone checkout
+uses an empty list. Set `PRICE_DATA_FILE` to use a different JSON array.
+The data becomes part of the browser bundle. Use only data suitable for publication.
+
 # CollectPriceUI
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 9.1.5.
